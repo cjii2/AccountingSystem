@@ -37,7 +37,7 @@ class view_product:
     #     self.ree()
 
     def show_labels(self):
-        data = self.db.ReaidProductToPending()
+        normaldata = self.db.ReaidNormalProductToPending()
         # debtDataForLoop = self.debtData.ReaideWhereDebtAreChecked()
         CTkLabel(self.frame,text="اسم المنتج").grid(row=0,column=0,padx=5,pady=5)
         CTkLabel(self.frame,text="الكمية").grid(row=0,column=1,padx=5,pady=5)
@@ -45,7 +45,7 @@ class view_product:
         CTkLabel(self.frame,text="الحالة").grid(row=0,column=3,padx=5,pady=5)
         CTkLabel(self.frame,text="نوع").grid(row=0,column=4,padx=5,pady=5)
         ttk.Separator(self.frame, orient='horizontal').grid(row=1 , column=0,columnspan=10, sticky="ew")
-        for index, item in enumerate(data,start=1):
+        for index, item in enumerate(normaldata,start=1):
             row = index + 1
             CTkLabel(self.frame,text=item[1]).grid(row=row,column=0,padx=5,pady=10)
             CTkLabel(self.frame,text=item[2]).grid(row=row,column=1,padx=5,pady=10)
@@ -56,23 +56,24 @@ class view_product:
                                  command=lambda pid = item[0]:self.add_data_into_frame(the_list_frame=self.list_frame,ID=pid,i=index,choiceType="normal"))
             self.btn.grid(row=row,column=5,padx=5,pady=10)
 
-            self.debtBtn=CTkButton(self.frame,text="دين",width=20,fg_color="#4CAF50",hover_color="dark green",text_color="black",command=lambda pid = item[0]:self.add_debt_into_frame(the_list_frame=self.list_frame,ID=pid,i=index))
+            self.debtBtn=CTkButton(self.frame,text="دين",width=20,fg_color="#4CAF50",hover_color="dark green",text_color="black",
+                                   command=lambda pid = item[0]:self.add_debt_into_frame(the_list_frame=self.list_frame,ID=pid,i=index))
             self.debtBtn.grid(row=row,column=6,padx=5,pady=10)
             
-        for i,debtItem in enumerate(data,start=1):
-            row = i  + 2
-            CTkLabel(self.frame,text=debtItem[7]).grid(row=row,column=0,padx=5,pady=10)
-            CTkLabel(self.frame,text=debtItem[8]).grid(row=row,column=1,padx=5,pady=10)
-            CTkLabel(self.frame,text=debtItem[9]).grid(row=row,column=2,padx=5,pady=10)
-            CTkLabel(self.frame,text=debtItem[10]).grid(row=row,column=3,padx=5,pady=10)
-            CTkLabel(self.frame,text=debtItem[11]).grid(row=row,column=4,padx=5,pady=10)
-            self.sellbtn = CTkButton(self.frame,text="بيع",width=20,fg_color="#4CAF50",hover_color="dark green",text_color="black",
-                                     command=lambda pid = debtItem[6]:self.add_data_into_frame(the_list_frame=self.list_frame,ID=pid,i=index,choiceType="debt"))
-            self.sellbtn.grid(row=row,column=5,padx=5,pady=10)
+        # for i,debtItem in enumerate(data,start=1):
+        #     row_ = i  + 1
+        #     CTkLabel(self.frame,text=debtItem[7]).grid(row=row_,column=0,padx=5,pady=10)
+        #     CTkLabel(self.frame,text=debtItem[8]).grid(row=row_,column=1,padx=5,pady=10)
+        #     CTkLabel(self.frame,text=debtItem[9]).grid(row=row_,column=2,padx=5,pady=10)
+        #     CTkLabel(self.frame,text=debtItem[10]).grid(row=row_,column=3,padx=5,pady=10)
+        #     CTkLabel(self.frame,text=debtItem[11]).grid(row=row_,column=4,padx=5,pady=10)
+        #     self.sellbtn = CTkButton(self.frame,text="بيع",width=20,fg_color="#4CAF50",hover_color="dark green",text_color="black",
+        #                              command=lambda pid = debtItem[6]:self.add_data_into_frame(the_list_frame=self.list_frame,ID=pid,i=i,choiceType="debt"))
+        #     self.sellbtn.grid(row=row_,column=5,padx=5,pady=10)
 
-            self.debtBtn2=CTkButton(self.frame,text="دين",width=20,fg_color="#4CAF50",hover_color="dark green",text_color="black",
-                                    command=lambda pid = debtItem[6]:self.add_debt_into_frame(the_list_frame=self.list_frame,ID=pid,i=i))
-            self.debtBtn2.grid(row=row,column=6,padx=5,pady=10)
+        #     self.debtBtn2=CTkButton(self.frame,text="دين",width=20,fg_color="#4CAF50",hover_color="dark green",text_color="black",
+        #                             command=lambda pid = debtItem[6]:self.add_debt_into_frame(the_list_frame=self.list_frame,ID=pid,i=i))
+        #     self.debtBtn2.grid(row=row_,column=6,padx=5,pady=10)
 
 #================================================================================================
 

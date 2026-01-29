@@ -1,0 +1,1 @@
+self.days_of_weekend()

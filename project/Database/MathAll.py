@@ -25,14 +25,14 @@ class MathProducts:
             "UPDATE Product_Table_Fields SET product_quantity = product_quantity - ? ,product_total_quantity = product_total_quantity - ?  WHERE Product_ID = ?",
             (ProductQuantity,ProductTotalQuantity, ID)
         )
-        self.db.commit()
+
         
 
-        self.c.execute("""SELECT Product_ID FROM Product_Table_Fields WHERE Product_ID = ?""",(ID,))
-        row = self.c.fetchall()
+        # self.c.execute("""SELECT Product_ID FROM Product_Table_Fields WHERE Product_ID = ?""",(ID,))
+        # row = self.c.fetchall()
         self.db.commit()
-        for i, RR in enumerate(row):
-            self.payments.AddPaymentHistory(ID=RR[0], saleqty=ProductTotalQuantity,ChoicedType="normal")
+        # for i, RR in enumerate(row):
+        self.payments.AddPaymentHistory(ID=ID, saleqty=ProductTotalQuantity,ChoicedType="normal")
     def DeptMathSellerSystem(self,ID,SaleQty,HowManyMonth,NameOfDebtor):
 
         self.c.execute(
@@ -40,8 +40,8 @@ class MathProducts:
             (SaleQty,SaleQty, self.ID)
         )
         
-        self.c.execute("""SELECT * FROM Product_Table_Fields WHERE Product_ID = ?""", (self.ID,))
-        rows = self.c.fetchone()
+        # self.c.execute("""SELECT * FROM Product_Table_Fields WHERE Product_ID = ?""", (self.ID,))
+        # rows = self.c.fetchone()
         self.db.commit()
         # for i,rows in enumerate(row):
         self.payments.DebtPaid(ID=ID, saleqty=SaleQty,debt=HowManyMonth,NameOfDebtor=NameOfDebtor)
@@ -52,14 +52,12 @@ class MathProducts:
             "UPDATE DebtBuyedTable SET product_quantity = product_quantity - ? ,product_total_quantity = product_total_quantity - ?  WHERE buy_ID = ?",
             (ProductQuantity,ProductTotalQuantity, ID)
         )
-        
-
         # data = self.DebtBuy.AddSellHistoryIntoSellManger(ID=ID)
-        self.c.execute("""SELECT buy_ID FROM DebtBuyedTable WHERE buy_ID=?""",(ID,))
-        row = self.c.fetchall()
+        # self.c.execute("""SELECT buy_ID FROM DebtBuyedTable WHERE buy_ID=?""",(ID,))
+        # row = self.c.fetchall()
         self.db.commit()
-        for i, R in enumerate(row):
-            self.payments.AddPaymentHistory(ID=R[0],saleqty=ProductTotalQuantity,ChoicedType="prductBuyedDebt")
+        # for i, R in enumerate(row):
+        self.payments.AddPaymentHistory(ID=ID,saleqty=ProductTotalQuantity,ChoicedType="prductBuyedDebt")
     #========================================================
     
     def close(self):

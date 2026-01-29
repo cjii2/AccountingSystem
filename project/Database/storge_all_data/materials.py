@@ -68,17 +68,6 @@ class materials_manage_add_tables:
         ) VALUES (?,?, ?, ?, ?, ?, ?, ?, ?, ?,?,?)
         """, (name, quantity, total_quantity, price, status, type_, required, supplier, request_date, note, datatime,buying_price))
         self.db.commit()
-    def AddDebtBuy(self,
-                                 name, quantity,total_quantity, price, status, type_,
-                                 required, supplier, request_date,
-                                 note,datatime,buying_price,stoarge_ID,howManyMonth,statusforraiding):
-        self.c.execute("""
-        INSERT INTO Product_Table_Fields (
-            storge_ID_, product_name, product_quantity,product_total_quantity, product_price, product_status,
-            product_type, product_required, product_supplier, product_request_date ,product_notes ,product_datatime ,buying_price,howManyMonth,productStatusForRaiding
-        ) VALUES (?,?, ?, ?, ?, ?, ?, ?, ?, ?,?,?,?,?,?)
-        """, (stoarge_ID,name, quantity, total_quantity, price, status, type_, required, supplier, request_date, note, datatime,buying_price,howManyMonth,statusforraiding))
-        self.db.commit()
     def AddDebtBuyWithoutStorage(self,
                                  name, quantity,total_quantity, price, status, type_,
                                  required, supplier, request_date,
@@ -103,28 +92,31 @@ class materials_manage_add_tables:
     # ====================================================================================
     # سستم بيع المنتجات
 
-    def ReaidProductToPending(self):
+    def ReaidNormalProductToPending(self):
         self.c.execute("""
         SELECT 
-            p.Product_ID,
-            p.product_name,
-            p.product_total_quantity,
-            p.product_price,
-            p.product_status,
-            p.product_type,
-            d.buy_ID,
+            Product_ID,
+            product_name,
+            product_total_quantity,
+            product_price,
+            product_status,
+            product_type
+            FROM Product_Table_Fields
+
+        """)
+        return self.c.fetchall()
+    def ReaidDebtProductToPending(self):
+        self.c.execute("""SELECT d.buy_ID,
             d.product_name,
             d.product_total_quantity,
             d.product_Price,
             d.status,
-            d.product_type
-            FROM Product_Table_Fields as p
-            LEFT JOIN DebtBuyedTable as d 
-
-        """)
-        
-        result = self.c.fetchall()
-        return result
+            d.product_type FROM DebtBuyedTable as d""")
+        return self.c.fetchall()
+    def testReaid(self):
+        self.c.execute("""select product_ID,product_name ,product_total_quantity,product_price, 
+                       product_status ,product_type from Product_Table_Fields""")
+        return self.c.fetchall()
 
     def ChoiceProductToPending(self,productID,choiceType):
         query = """
@@ -154,6 +146,10 @@ class materials_manage_add_tables:
         self.c.execute(query, (productID,))
         return self.c.fetchone()
     # ====================================================================================
+    # سستم مشتريات بل دين
+    
+
+    # +===================================================================================
     def get_product_by_id(self, product_id):
         self.c.execute("""
         SELECT * FROM Product_Table_Fields WHERE Product_ID = ?

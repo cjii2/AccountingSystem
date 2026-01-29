@@ -1,0 +1,10 @@
+def create_all_tables(self):
+    #     self.employee_table()
+    #     self.customer_table()
+    #     self.product_table()
+    #     self.sales_table()
+    #     self.deposit_table()
+    #     self.supplier_table()
+    #     self.Purchase_Orders_table()
+    #     self.expense_table()
+    #     self.db.commit()
